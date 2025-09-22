@@ -1,56 +1,28 @@
-/* Основные стили для системы управления задачами */
-
-/* Импорт Google Fonts для улучшения типографики */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
-
-/* Переменные для цветовой схемы */
-:root {
-    --primary-color: #6366f1;
-    --primary-dark: #4f46e5;
-    --secondary-color: #f8fafc;
-    --success-color: #10b981;
-    --warning-color: #f59e0b;
-    --danger-color: #ef4444;
-    --info-color: #3b82f6;
-    --dark-color: #1f2937;
-    --light-color: #f9fafb;
-    --border-color: #e5e7eb;
-    --text-primary: #111827;
-    --text-secondary: #6b7280;
-    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
-    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
-    --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
-}
-
-/* Базовые стили */
-* {
-    box-sizing: border-box;
-}
-
 body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     min-height: 100vh;
-    color: var(--text-primary);
+    color: #111827;
     line-height: 1.6;
 }
 
-/* Контейнер с улучшенным дизайном */
+* {
+    box-sizing: border-box;
+}
+
 .container {
     background: rgba(255, 255, 255, 0.95);
     backdrop-filter: blur(10px);
     border-radius: 20px;
-    box-shadow: var(--shadow-xl);
+    box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
     margin-top: 2rem;
     margin-bottom: 2rem;
     padding: 2rem;
     border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
-/* Заголовки */
 h1 {
-    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+    background: linear-gradient(135deg, #6366f1, #4f46e5);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -62,7 +34,7 @@ h1 {
 }
 
 h2 {
-    color: var(--dark-color);
+    color: #1f2937;
     font-weight: 600;
     margin-bottom: 1.5rem;
     position: relative;
@@ -75,104 +47,62 @@ h2::after {
     left: 0;
     width: 60px;
     height: 3px;
-    background: linear-gradient(90deg, var(--primary-color), var(--primary-dark));
+    background: linear-gradient(90deg, #6366f1, #4f46e5);
     border-radius: 2px;
 }
 
 h3 {
-    color: var(--dark-color);
+    color: #1f2937;
     font-weight: 600;
 }
 
-/* Кнопки с улучшенным дизайном */
 .btn {
     border-radius: 12px;
     font-weight: 500;
     padding: 0.75rem 1.5rem;
-    transition: all 0.3s ease;
     border: none;
-    position: relative;
-    overflow: hidden;
 }
 
-.btn::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
-    transition: left 0.5s;
-}
-
-.btn:hover::before {
-    left: 100%;
-}
 
 .btn-primary {
-    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
-    box-shadow: var(--shadow-md);
+    background: linear-gradient(135deg, #6366f1, #4f46e5);
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
 }
 
-.btn-primary:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-lg);
-    background: linear-gradient(135deg, var(--primary-dark), #3730a3);
-}
 
 .btn-success {
-    background: linear-gradient(135deg, var(--success-color), #059669);
-    box-shadow: var(--shadow-md);
+    background: linear-gradient(135deg, #10b981, #059669);
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
 }
 
-.btn-success:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-lg);
-}
 
 .btn-danger {
-    background: linear-gradient(135deg, var(--danger-color), #dc2626);
-    box-shadow: var(--shadow-md);
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
 }
 
-.btn-danger:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-lg);
-}
 
 .btn-secondary {
     background: linear-gradient(135deg, #6b7280, #4b5563);
-    box-shadow: var(--shadow-md);
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
 }
 
-.btn-secondary:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-lg);
-}
 
 .btn-sm {
     padding: 0.5rem 1rem;
     font-size: 0.875rem;
 }
 
-/* Карточки */
 .card {
     border: none;
     border-radius: 16px;
-    box-shadow: var(--shadow-lg);
+    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
     background: rgba(255, 255, 255, 0.9);
     backdrop-filter: blur(10px);
-    transition: all 0.3s ease;
-}
-
-.card:hover {
-    transform: translateY(-4px);
-    box-shadow: var(--shadow-xl);
 }
 
 .card-header {
-    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+    background: linear-gradient(135deg, #6366f1, #4f46e5);
     color: white;
     border-radius: 16px 16px 0 0 !important;
     border: none;
@@ -183,11 +113,10 @@ h3 {
     padding: 2rem;
 }
 
-/* Таблица с улучшенным дизайном */
 .table-responsive {
     border-radius: 12px;
     overflow: hidden;
-    box-shadow: var(--shadow-md);
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
 }
 
 .table {
@@ -196,7 +125,7 @@ h3 {
 }
 
 .table thead th {
-    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+    background: linear-gradient(135deg, #6366f1, #4f46e5);
     color: white;
     border: none;
     font-weight: 600;
@@ -227,34 +156,28 @@ h3 {
 }
 
 .table tbody tr {
-    transition: all 0.3s ease;
     border: none;
-}
-
-.table tbody tr:hover {
-    background: linear-gradient(135deg, #f8fafc, #f1f5f9);
-    transform: scale(1.01);
 }
 
 .table tbody td {
     padding: 1rem;
     border: none;
-    border-bottom: 1px solid var(--border-color);
+    border-bottom: 1px solid #e5e7eb;
     vertical-align: middle;
     font-size: 0.95rem;
     line-height: 1.5;
-    color: var(--text-primary);
+    color: #111827;
     word-wrap: break-word;
 }
 
 .table tbody td:first-child {
     font-weight: 600;
-    color: var(--dark-color);
+    color: #1f2937;
     min-width: 150px;
 }
 
 .table tbody td:nth-child(2) {
-    color: var(--text-secondary);
+    color: #6b7280;
     font-style: italic;
     min-width: 200px;
     max-width: 250px;
@@ -285,9 +208,8 @@ h3 {
     min-width: 150px;
 }
 
-/* Приоритеты задач */
 .priority-low {
-    color: var(--success-color);
+    color: #10b981;
     font-weight: 600;
     background: rgba(16, 185, 129, 0.1);
     padding: 0.25rem 0.75rem;
@@ -296,7 +218,7 @@ h3 {
 }
 
 .priority-medium {
-    color: var(--warning-color);
+    color: #f59e0b;
     font-weight: 600;
     background: rgba(245, 158, 11, 0.1);
     padding: 0.25rem 0.75rem;
@@ -305,7 +227,7 @@ h3 {
 }
 
 .priority-high {
-    color: var(--danger-color);
+    color: #ef4444;
     font-weight: 600;
     background: rgba(239, 68, 68, 0.1);
     padding: 0.25rem 0.75rem;
@@ -313,16 +235,14 @@ h3 {
     display: inline-block;
 }
 
-/* Статус задач */
 .task-completed {
     text-decoration: line-through;
     opacity: 0.6;
     background: rgba(16, 185, 129, 0.05);
 }
 
-/* Даты */
 .due-date-overdue {
-    color: var(--danger-color);
+    color: #ef4444;
     font-weight: 600;
     background: rgba(239, 68, 68, 0.1);
     padding: 0.375rem 0.75rem;
@@ -333,7 +253,7 @@ h3 {
 }
 
 .due-date-today {
-    color: var(--warning-color);
+    color: #f59e0b;
     font-weight: 600;
     background: rgba(245, 158, 11, 0.1);
     padding: 0.375rem 0.75rem;
@@ -343,9 +263,8 @@ h3 {
     border: 1px solid rgba(245, 158, 11, 0.2);
 }
 
-/* Обычные даты */
 .table tbody td:nth-child(4) span:not(.due-date-overdue):not(.due-date-today) {
-    color: var(--text-secondary);
+    color: #6b7280;
     font-size: 0.875rem;
     background: rgba(107, 114, 128, 0.1);
     padding: 0.375rem 0.75rem;
@@ -353,16 +272,14 @@ h3 {
     display: inline-block;
 }
 
-/* Текст "Не указан" */
 .text-muted {
-    color: var(--text-secondary) !important;
+    color: #6b7280 !important;
     font-style: italic;
     font-size: 0.875rem;
 }
 
-/* Дата создания */
 .table tbody td:nth-child(6) {
-    color: var(--text-secondary);
+    color: #6b7280;
     font-size: 0.875rem;
 }
 
@@ -373,7 +290,6 @@ h3 {
     display: inline-block;
 }
 
-/* Бейджи */
 .badge {
     border-radius: 20px;
     padding: 0.5rem 1rem;
@@ -382,67 +298,63 @@ h3 {
 }
 
 .bg-success {
-    background: linear-gradient(135deg, var(--success-color), #059669) !important;
+    background: linear-gradient(135deg, #10b981, #059669) !important;
 }
 
 .bg-warning {
-    background: linear-gradient(135deg, var(--warning-color), #d97706) !important;
+    background: linear-gradient(135deg, #f59e0b, #d97706) !important;
 }
 
-/* Формы */
 .form-control, .form-select {
-    border: 2px solid var(--border-color);
+    border: 2px solid #e5e7eb;
     border-radius: 12px;
     padding: 0.75rem 1rem;
-    transition: all 0.3s ease;
     background: rgba(255, 255, 255, 0.9);
 }
 
 .form-control:focus, .form-select:focus {
-    border-color: var(--primary-color);
+    border-color: #6366f1;
     box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
     background: white;
 }
 
 .form-label {
     font-weight: 600;
-    color: var(--dark-color);
+    color: #1f2937;
     margin-bottom: 0.5rem;
 }
 
 .form-text {
-    color: var(--text-secondary);
+    color: #6b7280;
     font-size: 0.875rem;
 }
 
-/* Алерты */
 .alert {
     border: none;
     border-radius: 12px;
     padding: 1rem 1.5rem;
     margin-bottom: 1.5rem;
-    box-shadow: var(--shadow-sm);
+    box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
 }
 
 .alert-success {
     background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(5, 150, 105, 0.1));
-    color: var(--success-color);
-    border-left: 4px solid var(--success-color);
+    color: #10b981;
+    border-left: 4px solid #10b981;
 }
 
 .alert-danger {
     background: linear-gradient(135deg, rgba(239, 68, 68, 0.1), rgba(220, 38, 38, 0.1));
-    color: var(--danger-color);
-    border-left: 4px solid var(--danger-color);
+    color: #ef4444;
+    border-left: 4px solid #ef4444;
 }
 
 .alert-info {
     background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(37, 99, 235, 0.1));
-    color: var(--info-color);
-    border-left: 4px solid var(--info-color);
+    color: #3b82f6;
+    border-left: 4px solid #3b82f6;
 }
 
-/* Группа кнопок */
 .btn-group {
     gap: 0.5rem;
 }
@@ -451,77 +363,20 @@ h3 {
     border-radius: 8px;
 }
 
-/* Анимации */
-@keyframes fadeInUp {
-    from {
-        opacity: 0;
-        transform: translateY(30px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
 
-.container {
-    animation: fadeInUp 0.6s ease-out;
-}
 
-/* Адаптивность */
-@media (max-width: 768px) {
-    .container {
-        margin: 1rem;
-        padding: 1.5rem;
-        border-radius: 16px;
-    }
-    
-    h1 {
-        font-size: 2rem;
-    }
-    
-    .btn {
-        padding: 0.625rem 1.25rem;
-    }
-    
-    .table-responsive {
-        font-size: 0.875rem;
-    }
-    
-    .btn-group {
-        flex-direction: column;
-        gap: 0.25rem;
-    }
-    
-    .btn-group .btn {
-        width: 100%;
-    }
-}
-
-/* Дополнительные эффекты */
-.text-muted {
-    color: var(--text-secondary) !important;
-}
-
-/* Эмодзи стилизация */
 h1, h2, h3, .btn, .form-label {
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
 }
 
-/* Улучшенные тени для карточек */
 .card, .table-responsive, .alert {
     box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-}
-
-/* Hover эффекты для ссылок */
-a {
-    transition: all 0.3s ease;
 }
 
 a:hover {
     text-decoration: none;
 }
 
-/* Стилизация для пустого состояния */
 .alert-info {
     background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(37, 99, 235, 0.1));
     border: 1px solid rgba(59, 130, 246, 0.2);
@@ -529,7 +384,7 @@ a:hover {
 }
 
 .alert-link {
-    color: var(--info-color);
+    color: #3b82f6;
     font-weight: 600;
     text-decoration: none;
 }
